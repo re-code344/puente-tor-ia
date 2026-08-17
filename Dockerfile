@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar script de inicio para arrancar Tor y la app web juntos
 RUN echo '#!/bin/bash\ntor &\nsleep 5\ngunicorn --bind 0.0.0.0:$PORT app:app' > start.sh
+
 RUN chmod +x start.sh
 
 CMD ["./start.sh"]
